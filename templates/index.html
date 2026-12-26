@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>License Plate Recognition</h1>
+  <p>Upload a photo of a vehicle. PlateScan finds each license plate, reads it and saves it to the database.</p>
+</section>
+
+<section class="tool">
+  <div id="drop" class="drop" tabindex="0">
+    <div class="drop-icon">&#8682;</div>
+    <p class="drop-title">Drop, Upload or Paste Images</p>
+    <p class="muted">Supported formats: JPG, PNG, WEBP, BMP &middot; up to 10 images</p>
+    <label class="button" for="files">Browse</label>
+    <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" multiple hidden>
+  </div>
+  <ul id="previews" class="previews"></ul>
+  <div class="actions">
+    <button id="clear" class="button secondary" disabled>Clear All</button>
+    <button id="run" class="button" disabled>Recognize Plates</button>
+  </div>
+  <p id="status" class="status" role="status"></p>
+</section>
+
+<section id="results-section" hidden>
+  <div class="results-head">
+    <h2>Result (<span id="count">0</span>)</h2>
+    <div>
+      <button id="copy-all" class="button secondary">Copy all</button>
+      <button id="download" class="button secondary">Download TXT</button>
+    </div>
+  </div>
+  <div id="results"></div>
+</section>
+
+<section class="info">
+  <h2>How to use</h2>
+  <ol>
+    <li>Drag a photo into the box, click <b>Browse</b>, or press Ctrl+V to paste.</li>
+    <li>Click <b>Recognize Plates</b>.</li>
+    <li>Check each result. If a character is wrong, edit it and click <b>Save</b>.</li>
+    <li>Find old results in <a href="/history">History</a> and charts in <a href="/analytics">Analytics</a>.</li>
+  </ol>
+  <h2>How it works</h2>
+  <div class="cards">
+    <article><h3>1. Detect</h3><p>A YOLOv8 object detector (PyTorch) locates every plate in the photo.</p></article>
+    <article><h3>2. Read</h3><p>A pretrained OCRX1 SATRN-Small model (PyTorch) reads the cropped Vietnamese plate, including one- and two-line layouts.</p></article>
+    <article><h3>3. Store &amp; analyse</h3><p>Results go into SQLite and are summarised with pandas.</p></article>
+  </div>
+  <h2>FAQ</h2>
+  <details><summary>Which plates are supported?</summary><p>Vietnamese plates with one or two text lines.</p></details>
+  <details><summary>Why was a plate missed or misread?</summary><p>Very small, blurred, dark or strongly tilted plates are harder. Try a closer, sharper photo.</p></details>
+  <details><summary>Where is my data?</summary><p>Images and results stay on the computer that runs this server.</p></details>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

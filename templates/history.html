@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}History - PlateScan{% endblock %}
+{% block content %}
+<div class="results-head">
+  <h1>History</h1>
+  <a class="button secondary" href="/export.csv">Export CSV</a>
+</div>
+<form class="search" method="get">
+  <input name="q" value="{{ query }}" placeholder="Search plate number, e.g. 51H" aria-label="Search plate number">
+  <button class="button">Search</button>
+</form>
+{% if plates %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Plate</th><th>Number</th><th>Layout</th><th>Confidence</th><th>Time</th><th>Source image</th><th></th></tr></thead>
+  <tbody>
+  {% for p in plates %}
+    <tr data-id="{{ p.id }}">
+      <td><img class="crop" src="/files/{{ p.crop_file }}" alt="plate crop"></td>
+      <td class="mono">{{ p.text }}{% if p.corrected %} <span class="tag">edited</span>{% endif %}</td>
+      <td>{{ p.type }}</td>
+      <td>{{ (p.ocr_conf * 100) | round | int }}%</td>
+      <td>{{ p.created_at }}</td>
+      <td><a href="/files/{{ p.result_file }}" target="_blank">{{ p.filename }}</a></td>
+      <td><button class="link danger">Delete</button></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">No plates {{ 'match your search' if query else 'recognised yet' }}.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll("button.danger").forEach(button => button.onclick = async () => {
+  const row = button.closest("tr");
+  if (!confirm("Delete this record?")) return;
+  const response = await fetch(`/api/plates/${row.dataset.id}`, {method: "DELETE"});
+  if (response.ok) row.remove();
+});
+</script>
+{% endblock %}

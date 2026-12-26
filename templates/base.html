@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PlateScan - License Plate Recognition{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">Plate<span>Scan</span></a>
+    <nav>
+      <a href="/" {% if request.path == '/' %}class="active"{% endif %}>Recognize</a>
+      <a href="/history" {% if request.path == '/history' %}class="active"{% endif %}>History</a>
+      <a href="/analytics" {% if request.path == '/analytics' %}class="active"{% endif %}>Analytics</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>PlateScan &middot; YOLOv8 (PyTorch) detection &middot; OCRX1 SATRN-Small (PyTorch) recognition &middot; SQLite and pandas</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "model_type": "satrn_small",
+  "architecture": {
+    "d": 256,
+    "heads": 8,
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "inner": 1024,
+    "dropout": 0.1,
+    "max_len": 24
+  },
+  "tokens": [
+    "<PAD>",
+    "<BOS>",
+    "<EOS>",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "Đ"
+  ],
+  "pad": 0,
+  "bos": 1,
+  "eos": 2,
+  "epoch": 50,
+  "training_epochs": 60,
+  "num_parameters": 11718312,
+  "preprocessing": {
+    "buckets": [
+      {
+        "max_ratio": 1.5,
+        "height": 96,
+        "width": 96
+      },
+      {
+        "max_ratio": 2.5,
+        "height": 64,
+        "width": 128
+      },
+      {
+        "max_ratio": 4.0,
+        "height": 64,
+        "width": 192
+      },
+      {
+        "max_ratio": null,
+        "height": 48,
+        "width": 256
+      }
+    ],
+    "boundary_comparison": "strict_less_than",
+    "rgb_scale": "pixel / 127.5 - 1",
+    "padding": "centered zero in normalized space",
+    "interpolation": "bilinear"
+  },
+  "source_checkpoint_sha256": "b38c86e6f2368630508479b6c0473957c88e2f49fced33e9af3bd8803a3ca14c",
+  "weights_sha256": "ef9c4859eb962194ac4ac6ed63ed33719383e67a5d0064a7086604bbde404168"
+}

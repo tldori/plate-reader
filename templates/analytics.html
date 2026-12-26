@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Analytics - PlateScan{% endblock %}
+{% block content %}
+<h1>Analytics</h1>
+<div class="tiles">
+  <div><span>Images scanned</span><b>{{ stats.scans }}</b></div>
+  <div><span>Plates found</span><b>{{ stats.plates }}</b></div>
+  <div><span>Unique numbers</span><b>{{ stats.unique }}</b></div>
+  <div><span>Manually corrected</span><b>{{ stats.corrected }}</b></div>
+  <div><span>Avg. time per image</span><b>{{ stats.avg_ms }} ms</b></div>
+</div>
+<div class="charts">
+  {% for chart in stats.charts %}
+  <section class="chart">
+    <h2>{{ chart.title }}</h2>
+    {% for label, value, percent in chart.rows %}
+    <div class="bar-row" title="{{ label }}: {{ value }}">
+      <span>{{ label }}</span>
+      <div class="track"><div class="bar" style="width: {{ percent * 0.88 }}%"></div><em>{{ value }}</em></div>
+    </div>
+    {% endfor %}
+  </section>
+  {% else %}
+  <p class="muted">No data yet. <a href="/">Recognize an image</a> first.</p>
+  {% endfor %}
+</div>
+{% endblock %}

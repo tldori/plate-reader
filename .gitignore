@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/
+runs/
+*.pt
+!model/detector/detector.pt
+!model/recognizer/model.pt
